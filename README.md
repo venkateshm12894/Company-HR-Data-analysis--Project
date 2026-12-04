@@ -12,10 +12,10 @@
 - [How to Use](#-how-to-use)
 
 ## 📊 Project Overview
-Provide a high-level summary of the goals. What business problem were you trying to solve? For example: "Analyzing customer churn to identify high-risk segments and improve retention strategies."
+This project focuses on analysing company HR datas using Python and Power BI.It helps HR department to understand about employee demographics, workforce distribution among various departments, performance of the employees in each department and joining trends across the years to derive useful insights and used for better decision making. 
 
 ## 🗂️ Data Source
-Describe where you got the data (e.g., Kaggle, company database, web scraping). Mention the size and key variables.
+UCI repository data source- This data contains 1000 records and 10 columns
 
 ## 🛠️ Tools & Technologies
 - **Language:** Python (Pandas, NumPy, Seaborn) or R
@@ -25,29 +25,76 @@ Describe where you got the data (e.g., Kaggle, company database, web scraping). 
 
 ## 🧹 Data Cleaning & Preparation
 Detail the steps you took to make the data usable:
-1. Handled missing values and duplicates.
-2. Formatted data types (e.g., dates).
-3. Created new calculated columns (Feature Engineering).
+1.	Inspected dataset using head(), tail(), shape and info()
+2.	Identified missing values using isnull() and isna()
+3.	Removed leading and trailing spaces
+4.	Standardised employee names
+5.	Converted Age into numeric format
+6.	Handled missing Age values
+7.	Converted Salary into numeric format and handled missing values in the salary column
+8.	Standardised Gender categories
+9.	Converted Joining Date into datetime format
+10.	Standardised Department names
 
 ## 🔍 Exploratory Data Analysis (EDA)
-What were the main questions you explored?
-- What is the overall sales trend?
-- Is there a correlation between price and customer rating?
+**Initial observation:**
+- There are 1,000 records and 10 columns.
+- All 10 columns have been imported as object data types.
+- Age and Salary require numerical conversion.
+- Joining Date requires datetime conversion.
+- Several columns contain missing or inconsistent values.
 
-> **Tip:** Insert a screenshot of one key visualization here to catch the reader's eye.
+**Missing value analysis: **
+- Age has 159 missing records.
+- Salary has 167 records represented by the text NAN
+- Email has the highest number of missing records (390).
+- Phone Number has 376 missing or blank records.
+- Missing contact details may affect employee communication and reporting.
+- Age contains the word thirty instead of the numerical value 30.
+- Salary contains SIXTY THOUSAND instead of 60000.
+- Joining Date uses multiple date formats.
+- Phone numbers should remain strings, not numerical values, because they are identifiers.
 
 ## 💡 Key Insights
-List your top 3–5 findings in bullet points.
-- **Insight 1:** Sales peaked in Q4, primarily driven by holiday promotions.
-- **Insight 2:** Customers aged 25-34 have the highest lifetime value.
+Insight 1 – Department-wise workforce distribution
+●	Finance has the highest employee count (218).
+●	Marketing has the lowest employee count (187).
+●	Employee distribution is reasonably balanced across all five departments.
+**Business interpretation**: Workforce distribution is relatively even. Management can review whether staffing levels are aligned with each department's workload and business objectives.
+
+Insight 2 – Gender diversity
+●	Male: 355 employees (35.5%).
+●	Other: 332 employees (33.2%).
+●	Female: 313 employees (31.3%).
+**Business interpretation**: The dataset shows a relatively balanced gender distribution. HR should continue monitoring equal opportunities, representation and career development across all gender groups
+
+Insight 3 – Employee joining trend
+●	2023: 425 joining records.
+●	2021: 385 joining records.
+●	2018: 186 joining records.
+Business interpretation: The dataset indicates higher employee joining activity in 2023. HR can investigate recruitment requirements, onboarding capacity and workforce planning during this period.
+
+Insight 4 – Employee performance
+●	Grade B is the most common grade (225 employees).
+●	Grade F accounts for 201 employees.
+●	Grade A accounts for 192 employees.
+Business interpretation: There is an opportunity to investigate the reasons behind F-grade performance records and identify training or development requirements.
 
 ## 🚀 Recommendations
-Translate your insights into actionable business advice.
-- "Increase marketing budget for the 25-34 demographic."
-- "Re-evaluate the pricing strategy for low-performing regions."
+Based on the analysis, I recommend the following actions.
 
-## ⚙️ How to Use
-Explain how someone else can run your project.
-- List dependencies (e.g., `pip install -r requirements.txt`).
-- Provide instructions for running the notebook or script.
+- **Employee performance **:	Investigate F-grade records and introduce performance improvement plans where appropriate.
+- **Training** :	Conduct skill development programmes, particularly in departments with higher F-grade counts.
+- **Recruitment **:	Review recruitment requirements based on department-wise workforce distribution.
+- **Salary management** :	Review salary structures based on position, experience and performance.
+- **Gender diversity** :	Continue monitoring gender representation and equal career opportunities.
+- **Employee information** :	Improve collection of employee email addresses and phone numbers.
+- **Workforce planning** : Analyse joining trends to plan future recruitment and onboarding.
+
+
+## ⚙️ Final conclusion
+The analysis demonstrates how data visualization and business intelligence tools can help HR management make informed, data-driven decisions. The two Power BI dashboards provide a clear understanding of workforce composition, salary distribution and employee performance.
+
+By regularly monitoring these HR metrics and implementing the recommended improvements, the organization can strengthen workforce management, improve employee development and support better organizational performance.
+
 
